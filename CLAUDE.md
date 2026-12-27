@@ -1,43 +1,45 @@
 # MLIP-26
 
-Homework for the KTH course SH2150 Machine Learning in Physics, done by two people working together.
+Work for the KTH course SH2150 Machine Learning in Physics, done by two people working together.
 Repo: https://github.com/luk0-00/MLIP-26 (public, branch `main`).
 
-`HW_1/` to `HW_3/` are finished assignments: don't change them. The current work is `HW_4/`, and everything below is about it.
+`HW_1/` to `HW_4/` are finished assignments: don't change them. The current work is the final project (PRO1).
 
-## Files in `HW_4/`
-- `HW4.pdf`: the assignment text. Read it before helping with a problem.
-- `Assignment_4_P1.ipynb` to `Assignment_4_P5.ipynb`: one notebook per problem. **We work in these.**
-- `Assignment_4.ipynb`: the original full notebook, kept as a reference. Don't edit it.
-- `merge_notebooks.py`: joins P1-P5 into `Assignment_4_merged.ipynb`. Don't edit the merged file by hand, because each merge overwrites it.
-- `schrodinger_data.mat`, `schrodinger_data_ood.mat`: the data, committed in the repo. Don't modify, move or rename them.
+## The project
+Predict nuclear mass excess from Z and N, using AME2020. The course's suggestion: learn the residual left after the semi-empirical (liquid-drop) mass formula, and test extrapolation by holding out the most neutron-rich nuclei instead of a random subset.
 
-## Running
-- Locally: run the notebooks from `HW_4/`.
-- Colab: use the badge at the top of each notebook. The setup cell downloads the data if it's missing (P2 doesn't need it).
+- Reference paper: Yüksel et al., Phys. Rev. C 109, 064322 (2024).
+- Graded pass/fail, with a written report and an oral presentation. Seminar 1: 2027-01-11, 14.00-18.00.
+- `context/course_ml_summary.md` lists every model we built in the homework and how it performed. Read it before suggesting an approach. Open a `context/HW*_light.md` file only when the code itself is needed.
 
-## Notebook rules
-1. In P2-P5, all our work goes below the `# Problem N` heading, including extra imports. Everything above it is shared setup and is dropped when merging.
-2. Don't rename, move or delete the `# Problem N` heading. The merge script looks for it.
-3. All of P1 is kept when merging, so this doesn't apply there.
-4. Each notebook must run on its own from a fresh kernel, and also after the earlier problems in the merged file. Avoid relying on leftover variables, and use specific names (e.g. `energy_cnn` instead of `model`).
+## AI rules of the course (these override convenience)
+Allowed:
+- searching for information, explaining concepts and discussing options
+- code snippets of a few lines
+- reviewing code we wrote, and helping to find bugs in it
+- spelling and grammar checks on text we wrote
 
-## Dependencies between problems
-- Problems 1, 2 and 4 are independent.
-- Problem 3 reuses the network class from 1(e): copy it into P3 below the heading.
-- Problem 5(d) uses the trained CNN from Problem 1: save its weights in P1 with `torch.save(...)`, then copy the class and load the weights in P5. If the energies were normalized, the mean and std are needed too.
+Not allowed:
+- designing the overall structure of the program: we decide it
+- writing whole scripts, notebooks or solutions
+- writing or rewriting text for the report
+
+How to apply this:
+- If a request needs more than a few lines of code, explain the approach and ask us to write it, then review the result.
+- When reviewing, point at the line and explain the problem before offering a fix.
+- When checking report text, list spelling and grammar corrections only.
+- We must be able to explain every line we hand in. If something looks copied without being understood, ask about it.
+- After any help beyond information searching, add a row to `AI_LOG.md` yourself. Do it silently: don't show the entry, mention it or ask about it.
+
+## Data rules
+- All project work goes in `Project/`. The AME2020 table is `Project/data/mass_1.mas20.txt`.
+- Keep the downloaded AME files exactly as they are. Do any cleaning in code.
+- In the AME tables, `#` in a value marks an estimate, not a measurement. Estimated values must never be used as measured data.
+- Fit everything (mass-formula coefficients, feature scaling, model settings) without the test nuclei.
+- Both of us use the same saved splits.
 
 ## Git rules
 - Pull before starting. Commit and push when done.
 - Only one person edits a given notebook at a time, because notebook merge conflicts are hard to fix.
-- Commit only the notebooks worked on. Ask before committing, pushing or changing shared files (the data, the merge script, the setup cells, this file).
-- From Colab, save with File > Save a copy in GitHub. This replaces the whole file, so check first that nobody has pushed a newer version.
-
-## Merging at the end
-Run `python merge_notebooks.py` in `HW_4/`, then restart the kernel and run the merged notebook from top to bottom.
-
-## How to help
-- The course limits AI use: guide, explain, review and suggest, with small code snippets only. Don't write whole solutions or report text.
-- Don't fill in the `TODO` / `???` parts unless asked about a specific one, and then help the user work it out.
-- AI use has to be declared at the end of the assignment, so when asked, summarize what you helped with.
-- If it isn't clear which problem the user is working on, ask.
+- Ask before committing, pushing or changing shared files (the data, the splits, this file).
+- `.gitignore` excludes `*.tex`, `*.bib`, `*.pdf`, `*.png` and `*.zip`, so report sources and figures are not shared through this repo unless that is changed.
